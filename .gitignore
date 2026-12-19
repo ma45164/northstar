@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+dist-electron/
+*.tsbuildinfo
+.env*
+!.env.example
+public/legacy-pos.html
+next-env.d.ts

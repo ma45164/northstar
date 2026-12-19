@@ -1,0 +1,14 @@
+[
+  "001_initial.sql",
+  "002_usernames.sql",
+  "003_cashier_role.sql",
+  "004_cashier_credit_permission.sql",
+  "005_cashier_permissions.sql",
+  "006_custom_roles.sql",
+  "007_network_devices.sql",
+  "008_sales_email_settings.sql",
+  "009_smtp_email_settings.sql",
+  "010_accounting_ledger.sql",
+  "011_owner_reset_state.sql",
+  "012_accounting_line_account_cascade.sql"
+]

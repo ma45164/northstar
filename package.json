@@ -1,0 +1,43 @@
+{
+  "name": "northstar-pos",
+  "version": "1.0.0",
+  "private": true,
+  "main": "electron-app/main.cjs",
+  "scripts": {
+    "predev": "node scripts/sync-legacy.mjs",
+    "dev": "next dev",
+    "dev:lan": "next dev --hostname 0.0.0.0",
+    "dev:standalone": "next dev --hostname 127.0.0.1",
+    "prebuild": "node scripts/sync-legacy.mjs",
+    "build": "next build",
+    "prestart": "node scripts/sync-legacy.mjs",
+    "start": "next start",
+    "start:lan": "next start --hostname 0.0.0.0",
+    "start:standalone": "next start --hostname 127.0.0.1",
+    "electron:dev": "electron .",
+    "preelectron:dev": "node scripts/sync-legacy.mjs",
+    "prepare:electron": "node scripts/prepare-electron.mjs",
+    "electron:dist": "npm run build && npm run prepare:electron && electron-builder --win nsis --x64",
+    "db:setup": "node --env-file=.env.local scripts/setup-db.mjs",
+    "db:accounting:backfill": "node --env-file=.env.local scripts/backfill-accounting.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "selfsigned": "^5.5.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "@types/node": "^22.15.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.3"
+  }
+}

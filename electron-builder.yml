@@ -1,0 +1,27 @@
+appId: com.northstar.pos
+productName: Northstar POS
+asar: true
+directories:
+  app: electron-app
+  output: dist-electron
+files:
+  - main.cjs
+  - preload.cjs
+  - package.json
+extraResources:
+  - from: .next
+    to: next-app
+    filter:
+      - "standalone/**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Northstar POS
+artifactName: "${productName}-Setup-${version}.${ext}"
